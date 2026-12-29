@@ -35,22 +35,22 @@ StartUpProcess::StartUpProcess()
 	//! Load default font for the next text outputs
 	Theme::LoadFont("");
 
-	background = new GuiImage(screenwidth, screenheight, (GXColor){0, 0, 0, 255});
+	background = new GuiImage(screenwidth, screenheight, (GXColor){236, 236, 236, 255});
 
 	GXImageData = Resources::GetImageData("gxlogo.png");
 	GXImage = new GuiImage(GXImageData);
 	GXImage->SetAlignment(ALIGN_CENTER, ALIGN_MIDDLE);
-	GXImage->SetPosition(screenwidth / 2, screenheight / 2 - 50);
+	GXImage->SetPosition(screenwidth / 2, screenheight / 2);
 
-	titleTxt = new GuiText("Loading...", 24, (GXColor){255, 255, 255, 255});
+	titleTxt = new GuiText("Loading...", 24, (GXColor){255, 255, 255, 0});
 	titleTxt->SetAlignment(ALIGN_CENTER, ALIGN_MIDDLE);
 	titleTxt->SetPosition(screenwidth / 2, screenheight / 2 + 30);
 
-	messageTxt = new GuiText(" ", 22, (GXColor){255, 255, 255, 255});
+	messageTxt = new GuiText(" ", 22, (GXColor){255, 255, 255, 0});
 	messageTxt->SetAlignment(ALIGN_CENTER, ALIGN_MIDDLE);
 	messageTxt->SetPosition(screenwidth / 2, screenheight / 2 + 60);
 
-	versionTxt = new GuiText(" ", 18, (GXColor){255, 255, 255, 255});
+	versionTxt = new GuiText(" ", 18, (GXColor){255, 255, 255, 0});
 	versionTxt->SetAlignment(ALIGN_LEFT, ALIGN_BOTTOM);
 	versionTxt->SetPosition(23, screenheight - 20);
 
@@ -64,9 +64,9 @@ StartUpProcess::StartUpProcess()
 #endif
 
 	if (strncmp(Settings.ConfigPath, "sd", 2) == 0)
-		cancelTxt = new GuiText("Press B to cancel or A to enable SD card mode", 22, (GXColor){255, 255, 255, 255});
+		cancelTxt = new GuiText("Press B to cancel or A to enable SD card mode", 22, (GXColor){255, 255, 255, 0});
 	else
-		cancelTxt = new GuiText("Press B to cancel", 22, (GXColor){255, 255, 255, 255});
+		cancelTxt = new GuiText("Press B to cancel", 22, (GXColor){255, 255, 255, 0});
 	cancelTxt->SetAlignment(ALIGN_CENTER, ALIGN_MIDDLE);
 	cancelTxt->SetPosition(screenwidth / 2, screenheight / 2 + 90);
 
