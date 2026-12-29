@@ -588,6 +588,7 @@ int WindowScreensaver()
 	GuiImage GXlogoImg(&GXlogo);
 	GXlogoImg.SetPosition(172, 152);
 	GXlogoImg.SetAlignment(ALIGN_LEFT, ALIGN_TOP);
+	GXlogoImg.SetWidescreen(Settings.widescreen);
 
 	GuiImage BackgroundImg(640, 480, ( GXColor ) {0, 0, 0, 255});
 	BackgroundImg.SetPosition(0, 0);
