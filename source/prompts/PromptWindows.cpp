@@ -583,7 +583,7 @@ int WindowScreensaver()
 	/* initialize random seed: */
 	srand(time(NULL));
 
-	GuiImageData GXlogo(Resources::GetFile("gxlogo.png"), Resources::GetFileSize("gxlogo.png"));//uncomment for themable screensaver
+	GuiImageData GXlogo(Resources::GetFile("screensaver.png"), Resources::GetFileSize("screensaver.png"));//uncomment for themable screensaver
 	//GuiImageData GXlogo(gxlogo_png);//comment for themable screensaver
 	GuiImage GXlogoImg(&GXlogo);
 	GXlogoImg.SetPosition(172, 152);
