@@ -41,7 +41,7 @@ StartUpProcess::StartUpProcess()
 	GXImage = new GuiImage(GXImageData);
 	GXImage->SetAlignment(ALIGN_CENTER, ALIGN_MIDDLE);
 	GXImage->SetPosition(screenwidth / 2, screenheight / 2);
-
+	GXImage->SetWidescreen(true);
 	titleTxt = new GuiText("Loading...", 24, (GXColor){255, 255, 255, 0});
 	titleTxt->SetAlignment(ALIGN_CENTER, ALIGN_MIDDLE);
 	titleTxt->SetPosition(screenwidth / 2, screenheight / 2 + 30);
