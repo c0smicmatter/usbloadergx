@@ -35,7 +35,7 @@ StartUpProcess::StartUpProcess()
 	//! Load default font for the next text outputs
 	Theme::LoadFont("");
 
-	background = new GuiImage(screenwidth, screenheight, (GXColor){236, 236, 236, 255});
+	background = new GuiImage(screenwidth, screenheight, (GXColor){58, 192, 243, 255});
 
 	GXImageData = Resources::GetImageData("gxlogo.png");
 	GXImage = new GuiImage(GXImageData);
