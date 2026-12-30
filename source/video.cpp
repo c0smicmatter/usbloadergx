@@ -61,7 +61,7 @@ static void ResetVideo_Menu()
 	GX_SetScissor(0, 0, vmode->fbWidth, vmode->efbHeight);
 	GX_SetDispCopySrc(0, 0, vmode->fbWidth, vmode->efbHeight);
 	GX_SetDispCopyDst(vmode->fbWidth, xfbHeight);
-	GX_SetCopyFilter(vmode->aa, vmode->sample_pattern, GX_TRUE, vmode->vfilter);
+	GX_SetCopyFilter(vmode->aa, vmode->sample_pattern, (vmode->viTVMode & VI_INTERLACE) ? GX_TRUE : GX_FALSE, vmode->vfilter);
 	GX_SetFieldMode(vmode->field_rendering, ((vmode->viHeight == 2 * vmode->xfbHeight) ? GX_ENABLE : GX_DISABLE));
 
 	if (vmode->aa)
