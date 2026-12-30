@@ -41,60 +41,60 @@ u32 frameCount = 0;
  ****************************************************************************/
 static void ResetVideo_Menu()
 {
-	f32 yscale;
-	u32 xfbHeight;
+f32 yscale;
+u32 xfbHeight;
 
-	VIDEO_Configure(vmode);
-	VIDEO_Flush();
-	VIDEO_WaitVSync();
-	if (vmode->viTVMode & VI_NON_INTERLACE)
-		VIDEO_WaitVSync();
-	else while (VIDEO_GetNextField())
-		VIDEO_WaitVSync();
+VIDEO_Configure(vmode);
+VIDEO_Flush();
+VIDEO_WaitVSync();
+if (vmode->viTVMode & VI_NON_INTERLACE)
+VIDEO_WaitVSync();
+else while (VIDEO_GetNextField())
+VIDEO_WaitVSync();
 
-	// clears the bg to color and clears the z buffer
-	GXColor background = { 0, 0, 0, 255 };
-	GX_SetCopyClear(background, 0x00ffffff);
+// clears the bg to color and clears the z buffer
+GXColor background = { 0, 0, 0, 255 };
+GX_SetCopyClear(background, 0x00ffffff);
 
-	yscale = GX_GetYScaleFactor(vmode->efbHeight, vmode->xfbHeight);
-	xfbHeight = GX_SetDispCopyYScale(yscale);
-	GX_SetScissor(0, 0, vmode->fbWidth, vmode->efbHeight);
-	GX_SetDispCopySrc(0, 0, vmode->fbWidth, vmode->efbHeight);
-	GX_SetDispCopyDst(vmode->fbWidth, xfbHeight);
-	GX_SetCopyFilter(vmode->aa, vmode->sample_pattern, (vmode->viTVMode & VI_INTERLACE) ? GX_TRUE : GX_FALSE, vmode->vfilter);
-	GX_SetFieldMode(vmode->field_rendering, ((vmode->viHeight == 2 * vmode->xfbHeight) ? GX_ENABLE : GX_DISABLE));
+yscale = GX_GetYScaleFactor(vmode->efbHeight, vmode->xfbHeight);
+xfbHeight = GX_SetDispCopyYScale(yscale);
+GX_SetScissor(0, 0, vmode->fbWidth, vmode->efbHeight);
+GX_SetDispCopySrc(0, 0, vmode->fbWidth, vmode->efbHeight);
+GX_SetDispCopyDst(vmode->fbWidth, xfbHeight);
+GX_SetCopyFilter(vmode->aa, vmode->sample_pattern, GX_TRUE, vmode->vfilter);
+GX_SetFieldMode(vmode->field_rendering, ((vmode->viHeight == 2 * vmode->xfbHeight) ? GX_ENABLE : GX_DISABLE));
 
-	if (vmode->aa)
-		GX_SetPixelFmt(GX_PF_RGB565_Z16, GX_ZC_LINEAR);
-	else
-		GX_SetPixelFmt(GX_PF_RGB8_Z24, GX_ZC_LINEAR);
+if (vmode->aa)
+GX_SetPixelFmt(GX_PF_RGB565_Z16, GX_ZC_LINEAR);
+else
+GX_SetPixelFmt(GX_PF_RGB8_Z24, GX_ZC_LINEAR);
 
-	// setup the vertex descriptor
-	// tells the flipper to expect direct data
-	GX_ClearVtxDesc();
-	GX_InvVtxCache();
-	GX_InvalidateTexAll();
+// setup the vertex descriptor
+// tells the flipper to expect direct data
+GX_ClearVtxDesc();
+GX_InvVtxCache();
+GX_InvalidateTexAll();
 
-	GX_SetVtxDesc(GX_VA_TEX0, GX_NONE);
-	GX_SetVtxDesc(GX_VA_POS, GX_DIRECT);
-	GX_SetVtxDesc(GX_VA_CLR0, GX_DIRECT);
+GX_SetVtxDesc(GX_VA_TEX0, GX_NONE);
+GX_SetVtxDesc(GX_VA_POS, GX_DIRECT);
+GX_SetVtxDesc(GX_VA_CLR0, GX_DIRECT);
 
-	GX_SetVtxAttrFmt(GX_VTXFMT0, GX_VA_POS, GX_POS_XYZ, GX_F32, 0);
-	GX_SetVtxAttrFmt(GX_VTXFMT0, GX_VA_CLR0, GX_CLR_RGBA, GX_RGBA8, 0);
+GX_SetVtxAttrFmt(GX_VTXFMT0, GX_VA_POS, GX_POS_XYZ, GX_F32, 0);
+GX_SetVtxAttrFmt(GX_VTXFMT0, GX_VA_CLR0, GX_CLR_RGBA, GX_RGBA8, 0);
 
-	for(u32 i = 0; i < 8; i++)
-		GX_SetVtxAttrFmt(GX_VTXFMT0, GX_VA_TEX0+i, GX_TEX_ST, GX_F32, 0);
+for(u32 i = 0; i < 8; i++)
+GX_SetVtxAttrFmt(GX_VTXFMT0, GX_VA_TEX0+i, GX_TEX_ST, GX_F32, 0);
 
-	GX_SetZMode(GX_FALSE, GX_ALWAYS, GX_FALSE);
+GX_SetZMode(GX_FALSE, GX_ALWAYS, GX_FALSE);
 
-	GX_SetNumChans(1);
-	GX_SetNumTexGens(1);
-	GX_SetTevOp(GX_TEVSTAGE0, GX_MODULATE);
-	GX_SetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP0, GX_COLOR0A0);
-	GX_SetTexCoordGen(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY);
+GX_SetNumChans(1);
+GX_SetNumTexGens(1);
+GX_SetTevOp(GX_TEVSTAGE0, GX_MODULATE);
+GX_SetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP0, GX_COLOR0A0);
+GX_SetTexCoordGen(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY);
 
-	guMtxIdentity(FSModelView2D);
-	guMtxTransApply(FSModelView2D, FSModelView2D, 0.0F, 0.0F, -9900.0F);
+guMtxIdentity(FSModelView2D);
+guMtxTransApply(FSModelView2D, FSModelView2D, 0.0F, 0.0F, -9900.0F);
 
 	guOrtho(FSProjection2D, 0, screenheight-1, 0, screenwidth-1, 0, 10000);
 
